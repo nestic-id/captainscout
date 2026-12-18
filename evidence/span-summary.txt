@@ -1,0 +1,12 @@
+== buggy ==
+execute_tool fetch_players [gen_ai.execute_tool] 1.97s {'app.tool.result_bytes': 90216}
+chat qwen/qwen3.8-27b:free [gen_ai.chat] 3.79s {'app.prompt_chars': 90431, 'gen_ai.usage.input_tokens': 44977, 'gen_ai.usage.output_tokens': 27}
+execute_tool fetch_player_history [gen_ai.execute_tool] 5.79s {'app.tool.result_bytes': 2, 'app.tool.silent_failure': True}
+chat qwen/qwen3.8-27b:free [gen_ai.chat] 4.09s {'app.prompt_chars': 90390, 'gen_ai.usage.input_tokens': 44957, 'gen_ai.usage.output_tokens': 88}
+invoke_agent CaptainScout [gen_ai.invoke_agent] 15.64s {'gen_ai.usage.input_tokens': 89934, 'gen_ai.usage.output_tokens': 115, 'app.silent_failures': 1}
+== fixed ==
+execute_tool fetch_players [gen_ai.execute_tool] 2.47s {'app.tool.result_bytes': 2009}
+chat qwen/qwen3.8-27b:free [gen_ai.chat] 2.04s {'app.prompt_chars': 2224, 'gen_ai.usage.input_tokens': 1088, 'gen_ai.usage.output_tokens': 27}
+execute_tool fetch_player_history [gen_ai.execute_tool] 1.52s {'app.tool.result_bytes': 345}
+chat qwen/qwen3.8-27b:free [gen_ai.chat] 1.30s {'app.prompt_chars': 653, 'gen_ai.usage.input_tokens': 292, 'gen_ai.usage.output_tokens': 58}
+invoke_agent CaptainScout [gen_ai.invoke_agent] 7.33s {'gen_ai.usage.input_tokens': 1380, 'gen_ai.usage.output_tokens': 85, 'app.silent_failures': 0}

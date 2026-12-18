@@ -1,0 +1,14 @@
+{
+ "mode": "buggy",
+ "conversation_id": "captainscout-buggy-8a76d67a",
+ "input_tokens": 89934,
+ "output_tokens": 106,
+ "model_calls": 2,
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "silent_failures": 1,
+ "wall_seconds": 19.27,
+ "captain_id": 411,
+ "shortlist": "CAPTAIN: Haaland (id 411)\nVICE: Wirtz (id 366)",
+ "verdict": "**Reject.** History is empty. Haaland (MCI) is a premium risk at \u00a315.8m. Safer, higher-value options include Gabriel (ARS, \u00a38.3m, 82pts) or De Cuyper (BHA, \u00a35.7m, 91pts), offering better point-to-cost ratios and lower injury risk."
+}

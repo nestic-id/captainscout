@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+evidence/.prompt.txt
+evidence/*.pdf
+evidence/agents-overview.png
+evidence/waterfall-*.png
+evidence/*.err
+.env

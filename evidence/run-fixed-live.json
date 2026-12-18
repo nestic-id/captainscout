@@ -1,0 +1,14 @@
+{
+ "mode": "fixed",
+ "conversation_id": "captainscout-fixed-11440f2f",
+ "input_tokens": 1380,
+ "output_tokens": 87,
+ "model_calls": 2,
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "silent_failures": 0,
+ "wall_seconds": 7.91,
+ "captain_id": 411,
+ "shortlist": "CAPTAIN: Haaland (id 411)\nVICE: Wirtz (id 366)",
+ "verdict": "Confirm Haaland as captain. His recent history shows consistent high scoring, averaging 6.2 points over the last five rounds with a goal in every match. This reliable output aligns perfectly with his strong overall form and high fantasy points, making him a statistically sound choice to lead your lineup."
+}
