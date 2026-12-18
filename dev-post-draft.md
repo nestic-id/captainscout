@@ -69,9 +69,9 @@ Same task, same model, live FPL data, measured 18 Dec 2026:
 
 | | buggy | fixed |
 |---|---|---|
-| Input tokens | **89,934** | **1,380** |
-| Output tokens | 106 | 87 |
-| Wall time | 19.27s | 7.91s |
+| Input tokens | **89,930** | **1,380** |
+| Output tokens | 107 | 93 |
+| Wall time | 15.96s | 5.81s |
 | Model calls | 2 | 2 |
 | Silent tool failures | 1 | 0 |
 | Verdict | ❌ Reject Haaland | ✅ Confirm Haaland |
@@ -88,7 +88,7 @@ Two bugs, both invisible from the final answer alone, both obvious in the waterf
 
 ### 3. How I fixed it
 
-- **Filter before the model.** `fetch_players` now drops unavailable/benched players and returns the top 15 by form (2,009 bytes instead of 90,216). Turn 2 sends only the captain's row. Input tokens: 89,934 → 1,380 (−98.5%).
+- **Filter before the model.** `fetch_players` now drops unavailable/benched players and returns the top 15 by form (2,009 bytes instead of 90,216). Turn 2 sends only the captain's row. Input tokens: 89,930 → 1,380 (−98.5%).
 - **Correct endpoint, fail loud.** `/element-summary/{id}/` with no blind retry on 4xx — a wrong path now raises and lands on the span as `error.type` instead of masquerading as "no data". The history span drops to 1.52s and returns 345 real bytes.
 - **Keep the tripwire.** `app.tool.silent_failure` stays in the fixed version: any future empty-but-green tool result is one attribute filter away in Sentry instead of a wrong verdict nobody can explain.
 
@@ -102,12 +102,12 @@ The fixed run confirms Haaland with his actual recent history in context, in wel
 
 ![Fixed trace: filtered table, real history, Confirm Haaland](evidence/trace-fixed.png)
 
-Conversation IDs in Sentry: `captainscout-buggy-8a76d67a` and
-`captainscout-fixed-11440f2f` — the before/after diff in the Conversations
+Conversation IDs in Sentry: `captainscout-buggy-3ba907ce` and
+`captainscout-fixed-fc0eb89b` — the before/after diff in the Conversations
 view is exactly the table above.
 <!-- On DEV publish: upload the three PNGs (or replace with Sentry UI
      screenshots of the same conversation IDs) and embed them here. -->
 
 ## Bonus
 
-All three, as it happens: **Conversations** (`set_conversation_id` per mode made the before/after diff trivial), a **broken tool call** (the silent 404 that rejected Haaland), and **wasted tokens** (89,934 input tokens where 1,380 sufficed). The lesson I'd keep: in an agent, the most dangerous failure isn't a red span — it's a green span with an empty result, and the most expensive line in the trace is usually the context you pasted twice.
+All three, as it happens: **Conversations** (`set_conversation_id` per mode made the before/after diff trivial), a **broken tool call** (the silent 404 that rejected Haaland), and **wasted tokens** (89,930 input tokens where 1,380 sufficed). The lesson I'd keep: in an agent, the most dangerous failure isn't a red span — it's a green span with an empty result, and the most expensive line in the trace is usually the context you pasted twice.

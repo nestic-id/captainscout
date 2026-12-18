@@ -1,0 +1,14 @@
+{
+ "mode": "fixed",
+ "conversation_id": "captainscout-fixed-fc0eb89b",
+ "input_tokens": 1380,
+ "output_tokens": 93,
+ "model_calls": 2,
+ "tool_calls": 2,
+ "tool_errors": 0,
+ "silent_failures": 0,
+ "wall_seconds": 5.81,
+ "captain_id": 411,
+ "shortlist": "CAPTAIN: Haaland (id 411)\nVICE: Wirtz (id 366)",
+ "verdict": "Confirm. Haaland\u2019s recent history shows consistent high performance, averaging 6.2 points over the last five rounds with a goal in each. His 100% chance and \"available\" status ensure he will play. While his form dipped slightly from peak, his reliability as a captain remains strong compared to alternatives."
+}

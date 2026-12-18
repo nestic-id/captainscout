@@ -21,8 +21,8 @@ def font(sz, bold=False):
                 return ImageFont.truetype(p, sz)
     return ImageFont.load_default()
 
-buggy = json.load(open(f"{EV}/run-buggy-live.json"))
-fixed = json.load(open(f"{EV}/run-fixed-live.json"))
+buggy = json.load(open(f"{EV}/run-buggy-live3.json"))
+fixed = json.load(open(f"{EV}/run-fixed-live3.json"))
 
 SPANS = {
  "buggy": [("execute_tool fetch_players", 1.97, "90,216 B result", ACC),
@@ -100,7 +100,7 @@ if __name__ == "__main__":
     tmp = "/tmp/captainscout-demo"; os.makedirs(tmp, exist_ok=True)
     slides = [
         ("CaptainScout: my FPL agent rejected Haaland", ["A plain-Python agent, two tools, two model calls.", "Traced end to end with Sentry Agent Tracing."], 7),
-        ("Buggy run: 89,934 input tokens", ["The full ~700-player table pasted into both model calls.", "44,977 + 44,957 input tokens for 106 output tokens."], 9),
+        ("Buggy run: 89,930 input tokens", ["The full ~700-player table pasted into both model calls.", "44,975 + 44,955 input tokens for 107 output tokens."], 9),
         ("The green span that lied", ["fetch_player_history: 5.79s, result 2 bytes, silent failure.", "A 404 retried 3x, swallowed into []. Verdict: Reject Haaland."], 9),
         ("Fixed run: 1,380 input tokens", ["Filter before the model. Correct endpoint, fail loud.", "345 real history bytes. Verdict: Confirm Haaland."], 9),
         ("-98.5% tokens, -59% wall time", ["19.27s -> 7.91s. Silent failures 1 -> 0.", "The most dangerous failure is a green span with an empty result."], 8),

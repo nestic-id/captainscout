@@ -33,9 +33,9 @@ OpenAI-compatible endpoint to run it elsewhere.
 
 | | buggy | fixed |
 |---|---|---|
-| Input tokens | 89,934 | 1,380 |
-| Output tokens | 106 | 87 |
-| Wall time | 19.27s | 7.91s |
+| Input tokens | 89,930 | 1,380 |
+| Output tokens | 107 | 93 |
+| Wall time | 15.96s | 5.81s |
 | Silent tool failures | 1 | 0 |
 | Verdict | Reject Haaland (history "empty") | Confirm Haaland |
 
