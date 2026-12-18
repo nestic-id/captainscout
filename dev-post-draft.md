@@ -17,13 +17,15 @@ The loop is two model calls: shortlist a captain from the player table, fetch th
 
 ## Demo
 
-<!-- TODO before publishing: embed demo video or working link.
-     Planned: 60-90s screen recording running both modes, then the Sentry
-     Agents view. Repo link goes in the Code section once public. -->
+74-second walkthrough of both runs (buggy receipt, silent failure, fixed
+run, comparison): `evidence/demo.mp4` in the repo below.
+<!-- On DEV publish: upload evidence/demo.mp4 and embed it here. -->
 
 ## Code
 
-<!-- TODO: public repo link. Core instrumentation is in the post below. -->
+[github.com/nestic-id/captainscout](https://github.com/nestic-id/captainscout)
+— `agent.py` is the whole agent; run both modes yourself with
+`python agent.py --mode buggy` / `--mode fixed`.
 
 ## How I Traced My Agent with Sentry
 
@@ -94,13 +96,17 @@ The fixed run confirms Haaland with his actual recent history in context, in wel
 
 ## Traces and Screenshots
 
-<!-- TODO before publishing (needs Sentry DSN run):
-     1. Agents dashboard overview showing both conversations
-     2. Buggy trace waterfall: 5.79s history span + two ~45k-token chat spans
-     3. Fixed trace waterfall for contrast
-     4. Conversations view: buggy vs fixed side by side
-     Offline span envelopes are already captured in evidence/spans-*.json;
-     the numbers above come from those runs. -->
+![Same task, two traces](evidence/comparison.png)
+
+![Buggy trace: two ~45k-token chat spans and the 5.79s silent-failure history span](evidence/trace-buggy.png)
+
+![Fixed trace: filtered table, real history, Confirm Haaland](evidence/trace-fixed.png)
+
+Conversation IDs in Sentry: `captainscout-buggy-8a76d67a` and
+`captainscout-fixed-11440f2f` — the before/after diff in the Conversations
+view is exactly the table above.
+<!-- On DEV publish: upload the three PNGs (or replace with Sentry UI
+     screenshots of the same conversation IDs) and embed them here. -->
 
 ## Bonus
 
